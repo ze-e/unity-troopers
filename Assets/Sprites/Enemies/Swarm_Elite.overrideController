@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Swarm_Elite
+  m_Controller: {fileID: 9100000, guid: 74ba6e91f7e040742bcbe8c76fe07169, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 5fbeec212d1f2db4e8b19879e446b9c4, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7204f368a79e9db45af394ac79bd0a38, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a6ad12007fe597346b62bb7c214f6ad7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 97b831ef8daf4914794e47ffb849d4d7, type: 2}

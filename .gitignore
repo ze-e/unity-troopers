@@ -1,0 +1,63 @@
+# ---- Unity core ----
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+UserSettings/
+# (Keep ProjectSettings/ and Packages/ - they should be committed)
+# (DO NOT ignore .meta files; Unity needs them tracked)
+
+# ---- Unity caches & generated ----
+*.pidb
+*.mdb
+*.pdb
+*.booproj
+*.svd
+*.user
+*.userprefs
+*.unitypackage
+sysinfo.txt
+
+# ---- Editors / IDEs ----
+# Visual Studio / Rider / VSCode
+.vs/
+.idea/
+.vscode/
+*.sln
+*.csproj
+*.unityproj
+*.tmproj
+*.vcxproj
+*.suo
+*.ntvs*
+*.njsproj
+*.sln.docstates
+
+# ---- OS junk ----
+.DS_Store
+Thumbs.db
+
+# ---- Mobile/Build artifacts ----
+*.apk
+*.aab
+*.ipa
+*.app
+
+# ---- Android/Gradle ----
+.gradle/
+*.gradle
+
+# ---- iOS/Xcode ----
+*.xcuserstate
+*.xcuserdata/
+*.xcworkspace/
+
+# ---- Keys (never commit) ----
+*.keystore
+*.jks
+
+# ---- Crashlytics/Firebase (if used) ----
+.crashlytics*

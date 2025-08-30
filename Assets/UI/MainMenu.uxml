@@ -1,0 +1,6 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/MainMenu.uss?fileID=7433441132597879392&amp;guid=365d9b64378e4e64ba99970b68c42f11&amp;type=3#MainMenu" />
+    <ui:VisualElement name="container" style="flex-grow: 1; flex-wrap: nowrap; align-items: center; justify-content: center; align-self: center;">
+        <ui:Label text="TROOPERS" name="title" style="font-size: 128px; color: rgb(94, 251, 0); -unity-font-style: bold; -unity-text-align: middle-center; text-shadow: 100px 100px 100px rgba(255, 0, 0, 0.55); letter-spacing: 5px; -unity-text-outline-width: 30px; -unity-text-outline-color: rgba(19, 82, 7, 0.97); margin-bottom: 200px; opacity: 1; rotate: 5deg; -unity-font-definition: url(&quot;project://database/Library/unity%20default%20resources?fileID=10102&amp;guid=0000000000000000e000000000000000&amp;type=0#LegacyRuntime&quot;); white-space: normal;" />
+    </ui:VisualElement>
+</ui:UXML>
