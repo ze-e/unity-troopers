@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,11 +26,6 @@ public class Brain : MonoBehaviour
     public float WalkRadius = 10f; // how far Brain can wander
 
     private Vector2 _walkTarget;
-
-    [Header("Triggers")]
-    public Collider2D TailCollider;
-    public Collider2D StompCollider;
-
 
     void Start()
     {
@@ -71,6 +66,17 @@ public class Brain : MonoBehaviour
         Vector2 dir = (_walkTarget - pos).normalized;
         _rb.MovePosition(pos + dir * WalkSpeed * speedMultiplier * Time.deltaTime);
 
+        if (dir.x > 0.1f)
+        {
+            // walking right  flip (since default faces left)
+            transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+        }
+        else if (dir.x < -0.1f)
+        {
+            // walking left  keep normal
+            transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+        }
+
         // stop walking if close to target
         if (Vector2.Distance(pos, _walkTarget) < 0.2f)
         {
@@ -97,55 +103,25 @@ public class Brain : MonoBehaviour
         }
     }
 
+    // triggers for attacks. Keep separate in case behavior changes
     public void TailgunTrigger()
     {
-        Collider2D[] results = new Collider2D[10];
-        int count = Physics2D.OverlapCollider(TailCollider, new ContactFilter2D().NoFilter(), results);
-
-        for (int i = 0; i < count; i++)
-        {
-            if (results[i] != null && results[i].CompareTag("Player"))
-            {
-                _currentState = "fire";
-                _animator.SetTrigger("fire");
-                return;
-            }
-        }
+        _currentState = "fire";
+        _animator.SetTrigger("fire");
     }
 
     public void StompTrigger()
     {
-        Collider2D[] results = new Collider2D[10]; 
-        int count = Physics2D.OverlapCollider(StompCollider, new ContactFilter2D().NoFilter(), results);
-
-        for (int i = 0; i < count; i++)
-        {
-            if (results[i] != null && results[i].CompareTag("Player"))
-            {
-                _currentState = "stomp";
-                _animator.SetTrigger("stomp");
-                return;
-            }
-        }
+        _currentState = "stomp";
+        _animator.SetTrigger("stomp");
     }
 
-    public void ChargeTrigger()
+    public void ChargeTrigger(GameObject gameObject)
     {
-        Collider2D[] results = new Collider2D[10]; // container
-        int count = Physics2D.OverlapCollider(ChargeCollider, new ContactFilter2D().NoFilter(), results);
-
-        for (int i = 0; i < count; i++)
-        {
-            if (results[i] != null && results[i].CompareTag("Player"))
-            {
-                _currentState = "charging";
-                _animator.SetTrigger("startCharge");
-                _walkTarget = results[i].transform.position;
-                return;
-            }
-        }   
+        _currentState = "charging";
+        _animator.SetTrigger("startCharge");
+        _walkTarget = gameObject.transform.position;
     }
-
 
 
     // Called by animation event
